@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anuario Virtual</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .anuario {
+      width: 80%;
+      max-width: 600px;
+      height: 400px;
+      background: rgb(151, 109, 116);
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      margin-top: 50px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      perspective: 2000px;
+      background: #fffaf0;
+  border: 0px solid #c2a679; /* marco estilo cuero */
+  border-image: linear-gradient(to bottom, #c2a679, #a67c52) 1;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .pagina {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      font-size: 1.2em;
+      background: pink;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+      backface-visibility: hidden;
+      transform-origin: left;
+      transition: transform 1s ease, opacity 1s ease;
+      opacity: 0;
+      z-index: 0;
+    }
+.pagina {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  box-sizing: border-box;
+  font-size: 1.2em;
+  background: #fffaf0;
+  border: 20px solid #c2a679; /* marco estilo cuero */
+  border-image: linear-gradient(to bottom, #c2a679, #a67c52) 1;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 0 15px rgba(0,0,0,0.2);
+  backface-visibility: visible;
+  transform-origin: left;
+  transition: transform 1s ease, opacity 1s ease;
+  opacity: 0;
+  z-index: 0;
+}
+
+    .pagina.activa {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .pagina.flip-in {
+      transform: rotateY(0deg);
+    }
+
+    .pagina.flip-out {
+      transform: rotateY(-180deg);
+      opacity: 0;
+    }
+
+    .pagina.sombra {
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .botones {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      width: 80%;
+      max-width: 600px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #0078D7;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    .portada {
+      font-size: 2em;
+      font-weight: bold;
+      color: #0078D7;
+    }
+  </style>
+</head>
+<body>
+<script>function mostrarPagina(index) {
+  paginas.forEach((p, i) => {
+    p.style.zIndex = i === index ? 2 : i === index + 1 ? 1 : 0;
+    p.style.opacity = i === index || i === index + 1 ? 1 : 0;
+    p.style.transform = i === index ? 'rotateY(0deg)' : 'rotateY(-180deg)';
+  });
+
+  paginaActual = index;
+  document.getElementById('prev').disabled = index === 0;
+  document.getElementById('next').disabled = index >= paginas.length - 2;
+}
+</script>
+  <div class="anuario">
+    <div class="pagina portada activa flip-in sombra">📘 Anuario 2025</div>
+    <div class="pagina">Página 1: Recuerdos del primer semestre</div>
+    <div class="pagina">Página 2: Actividades destacadas</div>
+    <div class="pagina">Página 3: Nuestro viaje de estudios</div>
+    <div class="pagina">Página 4: Mensajes de despedida</div>
+  </div>
+
+  <div class="botones">
+    <button style="background-color: red;" id="prev">⬅ Anterior</button>
+    <button style="background-color: green;" id="next">Siguiente página ➡</button>
+  </div>
+
+  <script>
+    const paginas = document.querySelectorAll('.pagina');
+    let paginaActual = 0;
+
+    function mostrarPagina(index) {
+      paginas.forEach((p, i) => {
+        p.classList.remove('activa', 'flip-in', 'flip-out', 'sombra');
+        if (i === paginaActual) {
+          p.classList.add('flip-out');
+        }
+      });
+
+      setTimeout(() => {
+        paginas.forEach((p, i) => {
+          p.classList.remove('activa', 'flip-in', 'flip-out', 'sombra');
+        });
+        paginas[index].classList.add('activa', 'flip-in', 'sombra');
+        paginaActual = index;
+        document.getElementById('prev').disabled = index === 0;
+        document.getElementById('next').disabled = index === paginas.length - 1;
+      }, 400);
+    }
+
+    document.getElementById('prev').addEventListener('click', () => {
+      if (paginaActual > 0) {
+        mostrarPagina(paginaActual - 1);
+      }
+    });
+
+    document.getElementById('next').addEventListener('click', () => {
+      if (paginaActual < paginas.length - 1) {
+        mostrarPagina(paginaActual + 1);
+      }
+    });
+
+    mostrarPagina(paginaActual);
+  </script>
+
+</body>
+</html>
